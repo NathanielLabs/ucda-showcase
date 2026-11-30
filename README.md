@@ -1,3 +1,8 @@
+> **Public Architecture & Product Showcase** — Source code is maintained in a private commercial repository (available for technical verification or full IP acquisition).  
+> **Portfolio & Demo:** [nathaniellabs.vercel.app](https://nathaniellabs.vercel.app) · **Contact:** `narennathaniel3@gmail.com`
+
+---
+
 # Universal Data Cleaner & Analyzer (UCDA)
 ### Self-Hostable Autonomous Data Quality & AI-Powered Intelligence Platform
 
