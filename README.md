@@ -114,7 +114,7 @@ UCDA organizes the workstation into a deterministic, route-driven pipeline (`fro
 | **Frontend Core** | React `18.3.1`, React DOM `18.3.1`, React Router DOM `6.27.0` (`6.30.6` lock), Vite `6.4.5`, Tailwind CSS `3.4.17` (`3.4.19` lock), Axios `1.7.9` (`1.20.0` lock) |
 | **Data Grid & Viz** | `@tanstack/react-table 8.21.2`, `@tanstack/react-virtual 3.14.13`, `d3-geo 3.1.1`, `topojson-client 3.1.0`, `world-atlas 2.0.2`, `lucide-react 1.46.0`, Native Canvas/SVG |
 | **AI Engine** | Google GenAI SDK (`google-genai >= 1.0.0`, `2.25.0` installed; default `gemini-3.5-flash-lite` via `AI_MODEL` / `GEMINI_*_MODEL`) + Offline Deterministic Fallback |
-| **Testing & Containers** | `pytest 8.3.3`, `pytest-asyncio 0.24.0`, Node `node:test`, Multi-stage Docker (`node:20-alpine` + `python:3.11-slim`), PostgreSQL `16-alpine` |
+| **Testing & Containers** | `pytest 8.3.3`, `pytest-asyncio 0.24.0`, Node `node:test`, Multi-stage Docker (`node:22-alpine` + `python:3.11-slim`), PostgreSQL `16-alpine` |
 
 ---
 
@@ -161,18 +161,17 @@ Replacing row-wise Python loops with vectorized Pandas/NumPy execution across a 
 
 | Benchmark Tier | Cold Core E2E *(Ingest + Clean + Prep + Analysis)* | Warm Core E2E | Pure Cleaning | CSV Export | 4-Sheet OOXML XLSX Export | Bivariate JSON Payload |
 |---|---:|---:|---:|---:|---:|---:|
-| **15K Enterprise (7 Domains)** | `9.21s – 15.17s` | `7.87s – 14.30s` | `4.14s – 9.17s` | `0.26s – 0.59s` | `1.33s` *(range `1.65–2.38s`)* | `3.2 KB – 15.6 KB` |
-| **50K Enterprise (8 Domains)** | `13.61s – 23.67s` | `13.60s – 25.22s` | `6.76s – 12.24s` | `0.91s – 1.36s` | `5.04s` *(range `5.15–7.88s`)* | `5.9 KB – 19.2 KB` |
-| **100K Dirty Stress (4 Domains)** | `34.40s – 47.97s` | `35.07s – 43.09s` | `17.94s – 27.38s` | `1.96s – 3.63s` | `9.58s` *(range `10.50–15.47s`)* | `13.3 KB – 26.7 KB` |
+| **15K Enterprise (7 Domains)** | `9.21s – 15.17s` | `7.87s – 14.30s` | `4.14s – 9.17s` | `0.26s – 0.59s` | `1.65s – 2.38s` | `3.2 KB – 15.6 KB` |
+| **50K Enterprise (8 Domains)** | `13.61s – 23.67s` | `13.60s – 25.22s` | `6.76s – 12.24s` | `0.91s – 1.36s` | `5.15s – 7.88s` | `5.9 KB – 19.2 KB` |
+| **100K Dirty Stress (4 Domains)** | `34.40s – 47.97s` | `35.07s – 43.09s` | `17.94s – 27.38s` | `1.96s – 3.63s` | `10.50s – 15.47s` | `13.3 KB – 26.7 KB` |
 
-*Compared against UCDA's early pre-optimization baseline on 50K–100K multi-column datasets, core pipeline runtime dropped from `159.06s` (50K) / `296.43s` (100K) to `< 24s` / `< 48s`, 4-sheet XLSX export dropped from `432.40s` (50K) / `887.54s` (100K) to `5.04s` / `9.58s`, and bivariate JSON payloads shrank by **>99.8%** (`13.9–26.4 MB` → `3.2–26.7 KB`).*
+*Compared against UCDA's early pre-optimization baseline on 50K–100K multi-column datasets, core pipeline runtime dropped from `159.06s` (50K) / `296.43s` (100K) to `< 24s` / `< 48s`, 4-sheet XLSX export dropped from `432.40s` (50K) / `887.54s` (100K) to `5.15s – 7.88s` (50K) / `10.50s – 15.47s` (100K) across the multi-dataset matrix (with standalone single-dataset export runs reaching `1.33s` at 15K, `5.04s` at 50K, and `9.58s` at 100K), and bivariate JSON payloads shrank by **>99.8%** (`13.9–26.4 MB` → `3.2–26.7 KB`).*
 
 ---
 
 ## Quick Start & Self-Hosting
 
-Follow the complete local and production guides in **[INSTALL_GUIDE.md](./INSTALL_GUIDE.md)** and **[DEPLOYMENT.md](./DEPLOYMENT.md)** (Docker Compose & Linux VPS).
-
+Complete local and production setup guides (**`INSTALL_GUIDE.md`** and **`DEPLOYMENT.md`** for Docker Compose & Linux VPS) are included in the private commercial repository.
 ### Local Development
 ```bash
 # 1. Configure Environment
@@ -222,7 +221,7 @@ The unified production server listens on **`http://localhost:8000`** with health
 ├── tests/                    # 90 Python test & benchmark files (709 pytest tests across 85 test modules)
 ├── deployment/               # Systemd (ucda.service) & Nginx (nginx-ucda.conf) templates
 ├── docker-compose.yml        # PostgreSQL 16 + Web API + dedicated Worker orchestration
-├── Dockerfile                # Multi-stage production container build (node:20-alpine + python:3.11-slim)
+├── Dockerfile                # Multi-stage production container build (node:22-alpine + python:3.11-slim)
 ├── requirements.txt          # Python dependencies (17 exact pinned ==, 4 minimum >=)
 ├── INSTALL_GUIDE.md          # Complete Local & Environment Setup Guide
 ├── DEPLOYMENT.md             # Docker & Bare-Metal VPS Deployment Guide
